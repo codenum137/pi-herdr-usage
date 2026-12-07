@@ -24,7 +24,9 @@ pi install npm:pi-herdr-usage
 herdr plugin install codenum137/pi-herdr-usage
 ```
 
-两条命令各装一端。Pi 扩展负责 `/codex-usage`；Herdr 插件提供弹窗，并在缓存缺失或过期时把刷新请求交给上游采集器。Herdr 在安装时会按锁文件安装本项目的 TOML 解析器。
+如果 npm 版本尚不可用，用 `pi install git:github.com/codenum137/pi-herdr-usage` 替代第一条命令。Pi 的两个安装来源选一个即可。
+
+Pi 扩展负责 `/codex-usage`。Herdr 插件提供弹窗，并在缓存缺失或过期时把刷新请求交给上游采集器。Herdr 在安装时会按锁文件安装本项目的 TOML 解析器。
 
 如果要从本地源码开发，在仓库根目录运行：
 
