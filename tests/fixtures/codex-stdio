@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+root = Path(os.environ['HOME']) / '.codex'
+trace = Path(os.environ['PHU_CODEX_TRACE'])
+if sys.argv[1:] != ['app-server', '--stdio']:
+    raise SystemExit('测试只允许 Codex stdio app-server')
+with trace.open('a') as log:
+    print('spawn', file=log, flush=True)
+    for line in sys.stdin:
+        req = json.loads(line)
+        method = req['method']
+        print(method, file=log, flush=True)
+        if 'id' not in req:
+            continue
+        now = int(time.time())
+        account = json.loads((root / 'auth.json').read_text())['tokens']['account_id']
+        if method == 'initialize':
+            result = {'userAgent': 'isolated-test'}
+        elif method == 'account/read':
+            result = {'account': {'type': 'chatgpt', 'planType': 'pro', 'email': 'fixture@example.invalid'}}
+        elif method == 'account/rateLimits/read':
+            hold = trace.with_suffix('.hold')
+            until = time.monotonic() + 4
+            while hold.exists() and time.monotonic() < until:
+                time.sleep(.025)
+            if hold.exists():
+                raise SystemExit('测试没有释放查询')
+            result = {'accountId': account,
+                      'rateLimits': {'limitId': 'codex', 'secondary': {
+                          'windowDurationMins': 10080, 'resetsAt': now + 2400, 'usedPercent': 27}},
+                      'rateLimitResetCredits': {'availableCount': 2, 'credits': [
+                          {'id': 'fixture-first', 'status': 'available', 'resetType': 'codexRateLimits', 'expiresAt': now + 4800},
+                          {'id': 'fixture-second', 'status': 'available', 'resetType': 'codexRateLimits', 'expiresAt': now + 7200}]}}
+        elif method == 'thread/list':
+            result = {'data': []}
+        else:
+            raise SystemExit(f'意外请求 {method}')
+        print(json.dumps({'id': req['id'], 'result': result}), flush=True)

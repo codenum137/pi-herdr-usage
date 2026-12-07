@@ -1,0 +1,22 @@
+id = "pi-herdr-usage"
+name = "Codex 额度"
+version = "0.1.0"
+min_herdr_version = "0.9.3"
+platforms = ["macos"]
+description = "查看 Herdr Agent Usage 已采集的 Codex CLI 额度快照"
+
+[[build]]
+command = ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"]
+
+[[actions]]
+id = "refresh-codex"
+title = "采集 Codex 额度（仅快照缺失或过期时）"
+command = ["/bin/sh", "lib/dashboard.sh", "refresh-codex"]
+
+[[panes]]
+id = "dashboard"
+title = "Codex 额度"
+placement = "popup"
+width = 76
+height = 13
+command = ["/bin/sh", "lib/dashboard.sh"]

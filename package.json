@@ -1,0 +1,22 @@
+{
+  "name": "pi-herdr-usage",
+  "version": "0.1.0",
+  "description": "在 Pi 和 Herdr 中查看 Codex CLI 登录账号的本地额度快照",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/codenum137/pi-herdr-usage.git" },
+  "bugs": { "url": "https://github.com/codenum137/pi-herdr-usage/issues" },
+  "homepage": "https://github.com/codenum137/pi-herdr-usage#readme",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "keywords": ["pi-package"],
+  "pi": { "extensions": ["./extensions/codex-usage.js"] },
+  "files": ["extensions", "lib/card.js", "lib/codex-cache.js", "lib/dashboard.*", "lib/view.js", "herdr-plugin.toml"],
+  "scripts": { "test": "node --test tests/unit*.mjs" },
+  "dependencies": { "@iarna/toml": "2.2.5" },
+  "peerDependencies": {
+    "@earendil-works/pi-tui": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-tui": { "optional": true }
+  }
+}
